@@ -47,7 +47,6 @@ def triage_agent(
         instructions=instructions,
         tools=tools,
         session_id=session_id,
-        handoffs=handoffs,
     )
 
 
