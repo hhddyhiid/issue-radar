@@ -12,13 +12,13 @@ if [ ! -x "$PY" ]; then
   exit 1
 fi
 
-mkdir -p var artifacts evidence
-rm -f evidence/provider-calls.jsonl evidence/requests/*.json 2>/dev/null || true
-mkdir -p evidence/requests
+mkdir -p var artifacts
+rm -f var/provider-calls.jsonl var/requests/*.json 2>/dev/null || true
+mkdir -p var/requests
 
 echo "== starting the rate-limit proxy (free tier: one reply / 45 s) =="
 "$PY" -u tools/pollinations_proxy.py --port 8765 \
-  --log evidence/provider-calls.jsonl --dump-dir evidence/requests > var/proxy.log 2>&1 &
+  --log var/provider-calls.jsonl --dump-dir var/requests > var/proxy.log 2>&1 &
 PROXY_PID=$!
 trap 'kill $PROXY_PID 2>/dev/null || true' EXIT INT TERM
 
