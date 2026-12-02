@@ -50,7 +50,8 @@ A real excerpt (issue numbers are real, text trimmed):
 | #922 | config: a profile whose `name` differs from its key fails the first Agent.run | bug | P2 | config | — | 0.92 | no |
 
 A full recorded run (triage, idempotent re-run, release notes, subagent audit) is in
-[`docs/RUN_TRANSCRIPT.md`](docs/RUN_TRANSCRIPT.md).
+[`docs/RUN_TRANSCRIPT.md`](docs/RUN_TRANSCRIPT.md); the artifacts it produced are in
+[`examples/recorded/`](examples/recorded/).
 
 ## Quick start (no API key, no account)
 

@@ -3,6 +3,4 @@ var/
 artifacts/
 __pycache__/
 *.pyc
-evidence/requests/
-evidence/provider-calls.jsonl
 .pytest_cache/
