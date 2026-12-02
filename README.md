@@ -136,7 +136,7 @@ evidence/           raw probe output, provider-call logs, request dumps
 
 ```bash
 .venv/bin/pytest -q                       # 18 tests, no model needed
-PYTHONPATH=src:probes .venv/bin/python probes/run_probes.py   # 9 probes, ~10 s
+PYTHONPATH=src:probes .venv/bin/python probes/run_probes.py   # 10 probes, ~10 s
 ```
 
 ## License

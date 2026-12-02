@@ -2,7 +2,7 @@
 
 **Project:** Issue Radar — a repeatable issue-triage and release-notes agent.
 **SDK:** `openminion==0.1.22` (Python 3.12, Linux x86_64).
-**Method:** nine deterministic probes (`probes/run_probes.py`, ≈10 s, no model
+**Method:** ten deterministic probes (`probes/run_probes.py`, ≈10 s, no model
 calls) plus real model-backed runs recorded under `evidence/`. Every claim below
 has a command that reproduces it.
 
