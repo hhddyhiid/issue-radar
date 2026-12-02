@@ -9,8 +9,8 @@ triages a repository's open issues into category/severity/area with duplicate
 candidates and suggested replies, stores every decision in SQLite keyed by issue
 revision, and drafts release notes from merged pull requests.
 
-- Public repo: `<REPO_URL>` *(to be pushed after approval)*
-- Demo video (3–5 min): `<VIDEO_URL>` — script in `docs/DEMO_SCRIPT.md`
+- Public repo: https://github.com/hhddyhiid/issue-radar
+- Demo video (1 min 32 s): https://check.amerb.com/issue-radar/demo.mp4
 - Building blocks tested: `docs/BUILDING_BLOCKS_TESTED.md`
 - What we learned: `docs/WHAT_WE_LEARNED.md`
 - Patch proposal (argument tolerance for `task_update`): `docs/PATCH_PROPOSAL.md`
@@ -47,5 +47,5 @@ revision, and drafts release notes from merged pull requests.
 - [x] `Building Blocks Tested` note with reproduction steps
 - [x] `What We Learned` note with actionable product feedback
 - [x] Secrets kept out of the repository (config uses env vars; evidence redacted)
-- [ ] Recording of the demo attached (pending)
+- [x] Recording of the demo attached (https://check.amerb.com/issue-radar/demo.mp4)
 - [ ] Portal / Gemma4 run (no access; documented honestly)

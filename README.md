@@ -33,6 +33,14 @@ shape of work: read a list, understand intent, write something a human can publi
                  └──────────────────────────────┘  model or explicit deterministic fallback
 ```
 
+## Demo
+
+A 1 minute 32 second screen recording of one real run on the free tier — the
+command, the model turns (waits compressed and labelled), the report it wrote,
+and the probe suite:
+
+**https://check.amerb.com/issue-radar/demo.mp4**
+
 ## What one run produces
 
 - `artifacts/triage-<run>.md` — severity table, “needs attention” section with a

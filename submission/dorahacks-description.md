@@ -59,6 +59,15 @@ Plus: 6 model calls for a one-tool turn, 2× tool-schema cost in the prompt, and
 opaque provider errors. Full detail: `docs/BUILDING_BLOCKS_TESTED.md`,
 `docs/WHAT_WE_LEARNED.md`.
 
+## Demo
+
+- **Video (1 min 32 s):** https://check.amerb.com/issue-radar/demo.mp4 — one unedited
+  `./scripts/demo.sh --limit 1` run on the free tier (model waits compressed on
+  screen), the report it wrote, and the probe suite. The 413 in the middle is the
+  free tier's 16,000-character cap hitting the post-turn self-check after the
+  decision was already stored; the report says so.
+- **Public repository:** https://github.com/hhddyhiid/issue-radar
+
 ## Reproducibility
 
 ```bash
@@ -84,7 +93,10 @@ free endpoint by editing `config/agents.json`.
 - Post-turn self-checks (judge/reflect) can hit that cap after the decisions are
   stored; the report says so instead of hiding it.
 
-## Links (to fill after approval)
+## Links
 
-- Public repo: `https://github.com/hhddyhiid/issue-radar` (not pushed yet)
-- Demo video: `docs/DEMO_SCRIPT.md` (script ready; recording pending)
+- Public repository: https://github.com/hhddyhiid/issue-radar
+- Demo video (1 min 32 s): https://check.amerb.com/issue-radar/demo.mp4
+- Building blocks tested: https://github.com/hhddyhiid/issue-radar/blob/main/docs/BUILDING_BLOCKS_TESTED.md
+- What we learned: https://github.com/hhddyhiid/issue-radar/blob/main/docs/WHAT_WE_LEARNED.md
+- Patch proposal for the `task_update` collision: https://github.com/hhddyhiid/issue-radar/blob/main/docs/PATCH_PROPOSAL.md
