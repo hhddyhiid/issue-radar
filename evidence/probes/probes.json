@@ -4,7 +4,7 @@
     "block": "diagnostics",
     "title": "Runtime posture, capabilities and tool inventory are inspectable offline",
     "expected": "all three reports return structured data without a provider call",
-    "observed": "posture_keys=9 capabilities=7 tools=104",
+    "observed": "posture_keys=9 capabilities=7 tools=106",
     "verdict": "pass",
     "detail": "Diagnostics are available without a model call, which is what makes the probe suite cheap. posture/capability payload shapes are undocumented; the inventory rows use different key names across versions.",
     "traceback_tail": "",
@@ -45,10 +45,10 @@
           "retrieve_service_present": true,
           "action_policy_service_present": true,
           "home_paths": {
-            "home_root": "/tmp/issue-radar-probes-k4t42eb8/p01",
-            "data_root": "/tmp/issue-radar-probes-k4t42eb8/p01/data",
-            "config_path": "/tmp/issue-radar-probes-k4t42eb8/p01/data/agents.json",
-            "storage_path": "/tmp/issue-radar-probes-k4t42eb8/p01/data/state/openminion.db",
+            "home_root": "/tmp/issue-radar-probes-adgo7bnt/p01",
+            "data_root": "/tmp/issue-radar-probes-adgo7bnt/p01/data",
+            "config_path": "/tmp/issue-radar-probes-adgo7bnt/p01/data/agents.json",
+            "storage_path": "/tmp/issue-radar-probes-adgo7bnt/p01/data/state/openminion.db",
             "path_mode": "integrated_runtime",
             "path_source": "explicit_workspace"
           },
@@ -1200,6 +1200,44 @@
               "source": "core"
             },
             {
+              "name": "file.copy",
+              "description": "Copy a file to a new path",
+              "parameters": {
+                "additionalProperties": false,
+                "properties": {
+                  "source": {
+                    "description": "File to copy",
+                    "minLength": 1,
+                    "title": "Source",
+                    "type": "string"
+                  },
+                  "destination": {
+                    "description": "Destination file path",
+                    "minLength": 1,
+                    "title": "Destination",
+                    "type": "string"
+                  },
+                  "overwrite": {
+                    "default": false,
+                    "description": "Replace an existing destination file",
+                    "title": "Overwrite",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "source",
+                  "destination"
+                ],
+                "title": "FileCopyArgs",
+                "type": "object"
+              },
+              "enabled": true,
+              "policy_allowed": true,
+              "runtime_binding_id": "runtime.file.copy",
+              "runtime_tool_name": "file.copy",
+              "source": "core"
+            },
+            {
               "name": "file.edit",
               "description": "Apply structured exact-anchor edits to a file",
               "parameters": {
@@ -1368,6 +1406,37 @@
               "policy_allowed": true,
               "runtime_binding_id": "runtime.file.list_dir",
               "runtime_tool_name": "file.list_dir",
+              "source": "core"
+            },
+            {
+              "name": "file.mkdir",
+              "description": "Create a directory",
+              "parameters": {
+                "additionalProperties": false,
+                "properties": {
+                  "path": {
+                    "description": "Directory to create",
+                    "minLength": 1,
+                    "title": "Path",
+                    "type": "string"
+                  },
+                  "parents": {
+                    "default": false,
+                    "description": "Create missing parent directories as well",
+                    "title": "Parents",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "path"
+                ],
+                "title": "FileMkdirArgs",
+                "type": "object"
+              },
+              "enabled": true,
+              "policy_allowed": true,
+              "runtime_binding_id": "runtime.file.mkdir",
+              "runtime_tool_name": "file.mkdir",
               "source": "core"
             },
             {
@@ -6306,8 +6375,8 @@
             }
           ],
           "counts": {
-            "total": 104,
-            "runtime_bound": 104,
+            "total": 106,
+            "runtime_bound": 106,
             "plugin_origin": 0
           },
           "mcp_exposure": {

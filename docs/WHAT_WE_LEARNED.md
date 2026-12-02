@@ -6,7 +6,9 @@ and an evidence file. Items marked **new** were not in the upstream issue tracke
 when we checked; known ones are cross-referenced.
 
 Environment: Python 3.12, `openminion==0.1.22`, OpenAI-compatible provider
-(Pollinations free tier) behind a 45 s throttle proxy, Linux x86_64.
+(Pollinations free tier) behind a 45 s throttle proxy, Linux x86_64. Every probe
+was re-run on `0.1.24` on 2026-12-02 with identical verdicts; the fixes suggested
+below are still absent at that release.
 
 ---
 

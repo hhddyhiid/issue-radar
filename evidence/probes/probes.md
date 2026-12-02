@@ -4,7 +4,7 @@
 - block: diagnostics
 - verdict: **pass**
 - expected: all three reports return structured data without a provider call
-- observed: `posture_keys=9 capabilities=7 tools=104`
+- observed: `posture_keys=9 capabilities=7 tools=106`
 - note: Diagnostics are available without a model call, which is what makes the probe suite cheap. posture/capability payload shapes are undocumented; the inventory rows use different key names across versions.
 
 ## P02 — SDK turns need default_channel even in warn mode
