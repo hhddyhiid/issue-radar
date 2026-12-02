@@ -47,8 +47,10 @@ A real excerpt (issue numbers are real, text trimmed):
 
 | # | Issue | Category | Sev | Area | Dup | Conf | Needs info |
 |---|-------|----------|-----|------|-----|------|------------|
-| #922 | config: a profile whose `name` differs from its key fails the first Agent.run | bug | P1 | config | — | 0.96 | no |
-| #917 | [0.1.24] CortensorProvider ignores config `tool_call_strategy` | bug | P2 | providers | — | 0.78 | no |
+| #922 | config: a profile whose `name` differs from its key fails the first Agent.run | bug | P2 | config | — | 0.92 | no |
+
+A full recorded run (triage, idempotent re-run, release notes, subagent audit) is in
+[`docs/RUN_TRANSCRIPT.md`](docs/RUN_TRANSCRIPT.md).
 
 ## Quick start (no API key, no account)
 

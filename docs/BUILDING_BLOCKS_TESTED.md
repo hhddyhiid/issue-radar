@@ -39,6 +39,11 @@ Verdicts: **works** = behaved as documented; **bug** = reproducible defect;
 `entry`, two `act` steps, `freshness_classify`, `judge`, `reflect`, plus a memory
 fact-extraction call. On a 45 s-per-call free tier the turn takes ~4.5 minutes.
 
+**A related gap:** when the post-turn call fails (413 on the free tier), the
+exception carries no run stats, so the run record shows `calls=0` even though ten
+upstream calls happened (`evidence/provider-calls.jsonl` is the independent
+receipt). The report simply omits the statistics line rather than printing zeros.
+
 **Verdict:** works, but there is no documented way to turn off freshness/judge/
 reflect for a programmatic, tool-driven agent. A `lean` profile would cut ~3× cost.
 **Finding:** `docs/WHAT_WE_LEARNED.md` §8.
