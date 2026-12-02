@@ -13,24 +13,24 @@ It also drafts release notes from merged pull requests, because that is the same
 shape of work: read a list, understand intent, write something a human can publish.
 
 ```
-                 ┌─────────────────────────────┐
- GitHub issues ─▶│ fetch + cache + snapshot    │  (deterministic)
-                 └──────────────┬──────────────┘
+                 ┌──────────────────────────────┐
+ GitHub issues ─▶│ fetch + cache + snapshot     │  deterministic, read-only
+                 └──────────────┬───────────────┘
                                 ▼
-                 ┌─────────────────────────────┐
-                 │ SQLite memory               │  decisions keyed by issue revision
-                 │ (what is already triaged?)  │  → incremental runs, audit trail
-                 └──────────────┬──────────────┘
+                 ┌──────────────────────────────┐
+                 │ SQLite memory                │  decision keyed by issue revision
+                 │ (what is already triaged?)   │  → incremental runs, audit trail
+                 └──────────────┬───────────────┘
                                 ▼
-                 ┌─────────────────────────────┐
-                 │ OpenMinion Agent            │  @tool: get_issue, find_similar_issues,
-                 │ output_type=TriageSummary   │         record_triage, flag_for_human,
-                 │ session per repository      │         propose_label (approval-gated)
-                 └──────────────┬──────────────┘
+                 ┌──────────────────────────────┐
+                 │ OpenMinion Agent             │  briefs + TF-IDF duplicate candidates
+                 │ one @tool: submit_triage     │  Pydantic-validated decisions
+                 │ stable per-repo session      │  approval-gated label proposal
+                 └──────────────┬───────────────┘
                                 ▼
-                 ┌─────────────────────────────┐
-                 │ verify + fallback + report  │  every pending issue gets a decision,
-                 └─────────────────────────────┘  model or explicit deterministic fallback
+                 ┌──────────────────────────────┐
+                 │ verify + fallback + report   │  every pending issue gets a decision,
+                 └──────────────────────────────┘  model or explicit deterministic fallback
 ```
 
 ## What one run produces
