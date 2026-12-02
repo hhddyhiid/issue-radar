@@ -41,9 +41,10 @@ Narrate while it works:
 - `[issue-radar] batch 1/1: triaging 3 issue(s)`;
 - the model call count and latency from the proxy log.
 
-> “The agent gets three briefs with deterministic duplicate candidates, calls
-> `submit_triage` once with all three decisions, and the tool writes them to SQLite.
-> The model proposes; the code verifies.”
+> “The agent gets a brief with deterministic duplicate candidates, calls
+> `submit_triage` with the decision, and the tool writes it to SQLite. The model
+> proposes; the code verifies. (A larger provider raises the batch size; the free
+> tier caps a request at 16k characters.)”
 
 ## 2:20–3:10 — the report
 
