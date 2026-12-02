@@ -98,7 +98,7 @@ included so the integration can be verified by someone with access (see
 | Sessions | `workflow.py` | stable `issue-radar:<repo>:triage` session, per-batch isolation |
 | Memory | `store.py` + runtime memory | decisions survive restarts; issue revision keying |
 | `subagent()` | `agents.duplicate_auditor` | bounded child agent with isolated context and typed output |
-| `Handoff` | `agents.triage_agent` (optional peer) | peer transfer to the release writer |
+| `Handoff` | evaluated, not wired | upstream #774 makes the delegated run unbounded |
 | Action policy / approvals | `config/agents.json` | `record_triage` auto, `propose_label` requires a human |
 | Diagnostics | `probes/run_probes.py` | posture, capabilities, tool inventory |
 

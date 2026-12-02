@@ -2,8 +2,9 @@
 
 The module keeps OpenMinion wiring in one place so ``workflow.py`` stays about
 the product logic. It exercises the SDK surfaces named in the hackathon brief:
-``APIRuntime``, ``Agent``, ``output_type``, sessions, ``subagent`` and
-``Handoff``.
+``APIRuntime``, ``Agent``, ``@tool``, sessions, ``subagent`` and diagnostics.
+``Handoff`` was evaluated and deliberately left out of the default path: upstream
+issue #774 shows the delegated run cannot be bounded by the target's own timeout.
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ import os
 from typing import Any
 
 from openminion import Agent, APIRuntime
-from openminion.api import Handoff, subagent
+from openminion.api import subagent
 
 from .models import DuplicateVerdict, ReleaseNotes, TriageSummary
 from .prompts import (
@@ -37,21 +38,8 @@ def triage_agent(
     *,
     tools: list[Any],
     session_id: str,
-    with_release_handoff: Agent[Any, Any] | None = None,
 ) -> Agent[Any, str]:
     instructions = TRIAGE_INSTRUCTIONS
-    handoffs = []
-    if with_release_handoff is not None:
-        handoffs.append(
-            Handoff(
-                target=with_release_handoff,
-                name="transfer_to_release_writer",
-                description=(
-                    "Transfer to the release writer when the maintainer asks for release "
-                    "notes instead of triage."
-                ),
-            )
-        )
     return Agent(
         runtime=runtime,
         agent_id="default",

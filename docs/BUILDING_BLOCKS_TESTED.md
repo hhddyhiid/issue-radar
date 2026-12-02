@@ -22,7 +22,7 @@ Verdicts: **works** = behaved as documented; **bug** = reproducible defect;
 | 5 | Sessions | stable per-repo session, per-batch isolation | bug | failed turn poisons session (P03) |
 | 6 | Memory | SQLite decisions keyed by issue revision + runtime memory | rough | 1,600-char capsule, silent truncation |
 | 7 | Action policy / approvals | `submit_triage` auto, `propose_label` asks a human | works | — |
-| 8 | Delegation | `subagent()` duplicate auditor; `Handoff` peer | rough | unbounded target run (#774) |
+| 8 | Delegation | `subagent()` duplicate auditor (verified live) | rough | `Handoff` unbounded (#774), so not wired |
 | 9 | Cortensor Portal | preset + config included, not exercised | not tested | no access — documented honestly |
 | 10 | Diagnostics | `runtime_posture`, `capability_report`, `tool_inventory_report` | works | undocumented shapes (P01) |
 | 11 | Config / profiles | `agents.json`, `default_channel`, action rules | bug | channel required (P02) |
@@ -171,8 +171,13 @@ through an exact-tool rule; `propose_label` is `dangerous=True` and stays `ask`.
 ## 8. Delegation (`subagent`, `Handoff`)
 
 `agents.duplicate_auditor` creates a child agent with isolated context, its own
-instructions, `output_type=DuplicateVerdict`, and a timeout. The parent lends its
-runtime. `Handoff` is wired for the optional peer transfer to the release writer.
+instructions, and a timeout. The parent lends its runtime. Live evidence:
+`issue-radar audit-duplicate 922 918` → `{"same_problem": false, "canonical": 922,
+"reason": "...", "confidence": 0.99}` (`evidence/live/runD.log`).
+
+`Handoff` was implemented during development and removed from the default path:
+upstream #774 shows the peer's `target.run(message)` carries no timeout or approval
+callback, so a handoff cannot be bounded by the peer's settings.
 
 Known upstream issue #774: `build_delegate_tool` calls `target.run(message)` with no
 timeout or approval callback, so a peer handoff cannot be bounded by the peer's own
