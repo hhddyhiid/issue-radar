@@ -64,7 +64,7 @@ opaque provider errors. Full detail: `docs/BUILDING_BLOCKS_TESTED.md`,
 ```bash
 python3.11 -m venv .venv && .venv/bin/pip install -e .
 make demo            # no API key: free OpenAI-compatible endpoint + throttle proxy
-.venv/bin/pytest -q  # 17 offline tests
+.venv/bin/pytest -q  # 18 offline tests
 PYTHONPATH=src:probes .venv/bin/python probes/run_probes.py   # 10 probes, ~10 s
 ```
 
