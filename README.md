@@ -16,9 +16,16 @@ PYTHONPATH=src:probes .venv/bin/python probes/run_probes.py   # 10 SDK probes, ~
 ```
 
 The third command prints a verdict per building block and writes
-`evidence/probes/probes.{json,md}`. For a real model-backed triage run (report +
-artifacts), `make demo` takes 4–6 minutes on the credential-free free tier; the
-1 min 32 s recording below shows exactly that run.
+`evidence/probes/probes.{json,md}`.
+
+Two demos, both real runs of the same code:
+
+| Command | What it proves | Takes |
+|---|---|---|
+| `make demo-offline` | the whole pipeline — briefs, typed tool, store, report — against a scripted model and `examples/snapshot.json`; no network, no key | ~10 s |
+| `make demo` | the same pipeline with a real model on the credential-free free tier | 4–6 min |
+
+The 1 min 32 s recording below is the second one.
 
 ### What the probes returned (re-verified 2026-12-03)
 

@@ -82,8 +82,9 @@ detail: `docs/BUILDING_BLOCKS_TESTED.md`, `docs/WHAT_WE_LEARNED.md`.
 ## Reproducibility
 
 ```bash
-python3.11 -m venv .venv && .venv/bin/pip install -e .
-make demo            # no API key: free OpenAI-compatible endpoint + throttle proxy
+python3.11 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+make demo-offline    # ~10 s, no network, no key: scripted model + bundled snapshot
+make demo            # 4-6 min, no API key: free OpenAI-compatible endpoint + throttle proxy
 .venv/bin/pytest -q  # 23 offline tests
 PYTHONPATH=src:probes .venv/bin/python probes/run_probes.py   # 10 probes, ~10 s
 ```
