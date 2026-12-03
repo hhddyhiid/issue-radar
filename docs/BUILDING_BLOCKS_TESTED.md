@@ -293,3 +293,4 @@ probe evidence.
 | Provider call log (status, latency, sizes) | `evidence/provider-calls.jsonl` |
 | Run report + decisions | `artifacts/triage-*.md`, `.json` |
 | Unit tests | `tests/` (23 tests, no model) |
+| The 2026-12-03 measurements behind the re-scoped findings | `evidence/review/measure_variants.py` |

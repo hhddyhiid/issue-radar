@@ -74,7 +74,7 @@ warning would degrade gracefully; refusing the request does not.
   invalid, three turns).
 - `evidence/probes/versions/{0.1.22,0.1.24,0.1.25}/` — the same verdicts, with the
   version recorded next to them.
-- The scripts behind the variant table are in the submission package's `evidence/review/`.
+- `evidence/review/measure_variants.py` re-runs the variant table (and the P02/P03 and P08 measurements) in one command, offline.
 
 ## What we are not claiming
 

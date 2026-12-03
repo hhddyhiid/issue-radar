@@ -54,9 +54,10 @@ ran, valid → tool ran, invalid → dropped) on all three releases.
 
 ## Demo
 
-A 1 minute 32 second screen recording of one real run on the free tier — the
-command, the model turns (waits compressed and labelled), the report it wrote,
-and the probe suite:
+A 1 minute 32 second recording of one real free-tier run — the command, the model
+turns (long waits compressed and labelled on screen), the report it wrote, and the
+probe suite. It is rendered frame by frame from that run's timestamped log, not
+captured from a desktop; `docs/DEMO_VIDEO.md` says exactly how:
 
 **https://check.amerb.com/issue-radar/demo.mp4** — the same recording is committed
 in this folder as [`demo/issue-radar-demo.mp4`](demo/issue-radar-demo.mp4).
