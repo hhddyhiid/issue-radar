@@ -4,6 +4,10 @@ A shot list for a screen recording. Everything shown is a real run; timings are
 measured on the free tier (one model reply every 45 s), so the video speeds up the
 waiting segments and keeps the timestamps on screen.
 
+The shipped recording (`demo/issue-radar-demo.mp4`, 1 min 32 s, no audio track) is
+the shorter capture described in `DEMO_VIDEO.md`; this is the narration plan for a
+longer cut.
+
 ## Before recording
 
 ```bash
@@ -71,7 +75,7 @@ Point at:
 **Screen:** `tools.py` (the `submit_triage` declaration), `agents.py` (`Agent(...)`),
 `workflow.py` (reconcile + fallback block).
 
-> “One `@tool` with a nested Pydantic model, `output_type` on the release writer,
+> “One `@tool` with a nested Pydantic model, a typed release-notes tool,
 > sessions per repository, a subagent for duplicate audits, and an approval gate in
 > front of the only dangerous tool.”
 
@@ -79,10 +83,11 @@ Point at:
 
 **Screen:** `docs/WHAT_WE_LEARNED.md` table, or `probes/probes.md`.
 
-> “Ten probes, six reproducible defects. The big one: the runtime tells the model to
-> send `task_update`, but `@tool` forbids extra arguments, and an invalid value
-> silently discards the whole tool call. We reproduced it three ways and shipped a
-> workaround plus a patch proposal.”
+> “Ten probes, six confirmed defects on this release. The one that costs a real call:
+> the model volunteers a `task_update` that the entry validator dislikes — a partial
+> `start`, a quote that does not match — and the runtime throws the tool call away and
+> answers ‘I could not safely update the task conditions’. We reproduced it three
+> ways, on three releases, and shipped a workaround plus a patch proposal.”
 
 ## 4:40–5:00 — close
 

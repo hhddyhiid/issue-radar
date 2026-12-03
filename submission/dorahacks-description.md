@@ -21,7 +21,8 @@ changed.
   then a transparent deterministic fallback (`source=fallback`, confidence 0.15).
 - Renders `artifacts/triage-<run>.md` (severity table, P0/P1 replies, duplicates,
   run statistics) and a JSON artifact with the full tool-call log.
-- Drafts release notes from merged PRs with a second agent (`output_type`).
+- Drafts release notes from merged PRs with a second agent and a typed
+  `submit_release_notes` tool.
 - Offers a bounded `subagent()` duplicate auditor and an approval-gated
   `propose_label` tool (never writes to GitHub).
 
@@ -41,23 +42,33 @@ isolated per batch) · runtime memory + project memory · `subagent` · `Handoff
 action policy and `approval_callback` · `runtime_posture` / `tool_inventory_report`
 diagnostics · `AgentRunResult.stats` for the run record.
 
-## Building-block findings (top 5 of 10 probes)
+## Building-block findings (10 probes, re-verified on 0.1.22 / 0.1.24 / 0.1.25)
 
-1. **`task_update` is required and forbidden (critical, new).** The runtime injects
-   `task_update` into entry tool schemas and tells the model to send it; `@tool`
-   uses `extra="forbid"`, so the call fails. Declaring the argument is refused as
-   reserved, and an invalid value silently discards the whole call (P07, P10).
-   Workaround shipped; patch proposed.
-2. **`forced_tools` also shortlists the toolset (P08).** Seven registered tools →
-   one in the request; the model cannot look anything up after the forced call.
-3. **Missing `default_channel` fails the turn even in `warn` mode (P02, #874).**
-4. **A rejected turn poisons the session id (P03, new).** After fixing the config,
-   the same `session_id` raises “belongs to channel '', not 'console'”.
-5. **`output_type` schema is never sent to the model (P09, #853).**
+Five confirmed-bug verdicts on 0.1.22 and 0.1.24; three still reproduce on 0.1.25,
+because two were fixed upstream in that release. Every result is stored with the
+release it came from.
 
-Plus: 6 model calls for a one-tool turn, 2× tool-schema cost in the prompt, and
-opaque provider errors. Full detail: `docs/BUILDING_BLOCKS_TESTED.md`,
-`docs/WHAT_WE_LEARNED.md`.
+1. **An imperfect optional `task_update` throws away a correct tool call (P10, #719).**
+   The model volunteers `task_update` (`operation: start` without a resolved
+   `objective`, or a `user_quote` that does not match the latest message); the runtime
+   validates it before the tool, answers "I could not safely update the task
+   conditions…", and the tool never runs. Measured with three variants of one turn:
+   omitted → tool ran, valid → tool ran, invalid → dropped.
+2. **`output_type` schema is never sent to the model (P09, #853).**
+3. **Two `@tool`s may share one name and silently shadow each other (P04, #918).**
+
+Fixed in 0.1.25, kept in the record with the failing verdicts on 0.1.22/0.1.24:
+missing `default_channel` refused the turn even in `warn` (P02, #874 — PR #864), and a
+rejected turn poisoned the session id for good (P03).
+
+Rough edge, not a defect: the `task_update` contract is stated three ways (the entry
+instruction asks for it, `@tool`'s `extra="forbid"` excludes it, declaring it is
+refused as a reserved argument). A real turn carrying a valid `task_update` runs fine —
+the runtime repairs the payload — so the cost is diagnoseability.
+
+Plus: 6 model calls for a one-tool turn, 2× tool-schema cost in the prompt, opaque
+provider errors, a 1,600-character memory capsule that truncates silently. Full
+detail: `docs/BUILDING_BLOCKS_TESTED.md`, `docs/WHAT_WE_LEARNED.md`.
 
 ## Demo
 
@@ -73,7 +84,7 @@ opaque provider errors. Full detail: `docs/BUILDING_BLOCKS_TESTED.md`,
 ```bash
 python3.11 -m venv .venv && .venv/bin/pip install -e .
 make demo            # no API key: free OpenAI-compatible endpoint + throttle proxy
-.venv/bin/pytest -q  # 18 offline tests
+.venv/bin/pytest -q  # 23 offline tests
 PYTHONPATH=src:probes .venv/bin/python probes/run_probes.py   # 10 probes, ~10 s
 ```
 
@@ -98,5 +109,6 @@ free endpoint by editing `config/agents.json`.
 - Public repository: https://github.com/hhddyhiid/issue-radar
 - Demo video (1 min 32 s): https://check.amerb.com/issue-radar/demo.mp4
 - Building blocks tested: https://github.com/hhddyhiid/issue-radar/blob/main/docs/BUILDING_BLOCKS_TESTED.md
+- Security boundary / threat model: https://github.com/hhddyhiid/issue-radar/blob/main/docs/SECURITY.md
 - What we learned: https://github.com/hhddyhiid/issue-radar/blob/main/docs/WHAT_WE_LEARNED.md
-- Patch proposal for the `task_update` collision: https://github.com/hhddyhiid/issue-radar/blob/main/docs/PATCH_PROPOSAL.md
+- Patch proposal for the `task_update` discard: https://github.com/hhddyhiid/issue-radar/blob/main/docs/PATCH_PROPOSAL.md
