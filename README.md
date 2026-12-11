@@ -11,7 +11,7 @@ fixed upstream (`evidence/probes/versions/`).
 ```bash
 git clone https://github.com/hhddyhiid/issue-radar && cd issue-radar
 python3.11 -m venv .venv && .venv/bin/pip install -e ".[dev]"
-.venv/bin/pytest -q                                   # 18 tests, no model, no network
+.venv/bin/pytest -q                                   # 23 tests, no model, no network
 PYTHONPATH=src:probes .venv/bin/python probes/run_probes.py   # 10 SDK probes, ~10 s
 ```
 
@@ -61,6 +61,11 @@ captured from a desktop; `docs/DEMO_VIDEO.md` says exactly how:
 
 **https://check.amerb.com/issue-radar/demo.mp4** — the same recording is committed
 in this folder as [`demo/issue-radar-demo.mp4`](demo/issue-radar-demo.mp4).
+
+![A frame from the demo: the triage report the recorded run wrote](docs/img/report-frame.png)
+
+*A frame from 0:55 of that recording: the report the run wrote, read straight out of
+`artifacts/triage-e7197432f859.md`.*
 
 ## What one run produces
 
@@ -173,12 +178,15 @@ RELEASE.md          version history
 ## Tests and probes
 
 ```bash
-.venv/bin/pytest -q                       # 18 tests, no model needed (0.1.22, 0.1.24, 0.1.25)
+.venv/bin/pytest -q                       # 23 tests, no model needed (0.1.22, 0.1.24, 0.1.25)
 PYTHONPATH=src:probes .venv/bin/python probes/run_probes.py   # 10 probes, ~10 s
 ```
 
 The probe suite prints the `openminion` version it ran against and writes it next to
 the results, so a verdict is never detached from the release it describes.
+
+The demo video was recorded when the suite had 18 tests, and its closing card still says 18;
+`pytest -q` is the number that counts, and it is 23.
 
 ## License
 
