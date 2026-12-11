@@ -14,7 +14,7 @@ recorded with the release it came from) for **Cortensor Hackathon #5**.
 - **What We Learned:** `apps/issue-radar/docs/WHAT_WE_LEARNED.md`
 - **Security boundary / threat model:** `apps/issue-radar/docs/SECURITY.md`
 - **Patch proposal for the `task_update` discard:** `apps/issue-radar/docs/PATCH_PROPOSAL.md`
-- **CI:** `.github/workflows/ci.yml` (tests on Python 3.11/3.12 × openminion 0.1.22/0.1.25, plus the probe suite)
+- **Running it:** two commands, no key and no network — `pytest -q` (23 tests) and `PYTHONPATH=src:probes python probes/run_probes.py` (10 probes); both are green on Python 3.11/3.12 against openminion 0.1.22 and 0.1.25
 
 The full source, tests, probes and recorded evidence are inside
 `apps/issue-radar/`, so the app can be read and run from this repository without
