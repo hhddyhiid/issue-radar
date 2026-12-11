@@ -1,0 +1,54 @@
+{
+ "generated_at": "2026-12-11T16:06:41Z",
+ "repository": "https://github.com/hhddyhiid/issue-radar",
+ "commit": "892a5258018707bfca9baed35465314a06ec0feb",
+ "environment": {
+  "os": "Linux x86_64",
+  "python": "3.12.16",
+  "openminion_pin": "0.1.22 (pyproject: >=0.1.22,<0.2)",
+  "openminion_checked": [
+   "0.1.22",
+   "0.1.24",
+   "0.1.25",
+   "0.1.26"
+  ],
+  "openminion_installed_for_this_check": "0.1.26"
+ },
+ "commands": [
+  {
+   "command": ".venv/bin/python -m pytest -q",
+   "exit": 0,
+   "result": "23 passed",
+   "evidence": "tests/"
+  },
+  {
+   "command": "PYTHONPATH=src:probes .venv/bin/python probes/run_probes.py",
+   "exit": 0,
+   "result": "10 probes: 3 confirmed-bug, 3 improvement, 4 pass on 0.1.26",
+   "evidence": "evidence/probes/versions/0.1.26/probes.md"
+  },
+  {
+   "command": "PYTHONPATH=src python3 tools/evaluate_recorded_run.py evidence/outcome/audit-decisions.json",
+   "exit": 0,
+   "result": "3 of 12 compared, 1 model decision, 2 fallbacks",
+   "evidence": "evidence/outcome/evaluation.txt"
+  }
+ ],
+ "hashes": {
+  "examples/snapshot.json": "d365fbefdea2cba7995c41c1b9a6d61f9cb432631c12f8476fb445d79b780002",
+  "examples/reference-decisions.json": "188af8b07e9d0b7ff2b8c7ca8bf34e02f46c62a9bc86067a6a151cdde9fc9577",
+  "evidence/outcome/audit-decisions.json": "e731b01868ef07b124381f8f2159920e8f9da30105c83a76f3d1fd6af5829a79",
+  "demo/issue-radar-demo.mp4": "0e76afc14da6092fa4e1d32c1adf01d1dc7f1280cc7174d5846599a73e9018cd"
+ },
+ "demo_video": {
+  "file": "demo/issue-radar-demo.mp4",
+  "seconds": 92,
+  "note": "recorded 2026-12-03 against a real free-tier run; the closing card says 18 tests because the suite had 18 then, `pytest -q` now prints 23"
+ },
+ "not_verified_here": [
+  "Cortensor Portal",
+  "Gemma4",
+  "a provider without the 16,000-character cap",
+  "Windows"
+ ]
+}

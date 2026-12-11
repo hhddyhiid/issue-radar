@@ -124,9 +124,13 @@ bound, so the probe passes there.
 
 `Agent(output_type=TriageSummary)` validates the final text, but neither the
 request nor the system prompt contains the schema (probe P09: the field names do
-not appear in any message). The model has to guess the JSON shape, so the first
-attempt usually fails `AgentOutputValidationError` — and the exception arrives
-*after* the tool work is done.
+not appear in any message, measured on the whole serialised request — messages,
+`tools` and provider fields — not only the text of one message). The model has to
+guess the JSON shape, so a first attempt can fail `AgentOutputValidationError` —
+and the exception arrives *after* the tool work is done. We did not measure how
+often: in our runs the auditor hit it once and the triage tool path avoided it by
+validating at the tool boundary instead, so this is an avoidable risk rather than
+a failure rate.
 
 There is a second failure mode once the model *does* answer with JSON: the console
 channel prefixes the final text with `<agent-id>: ` (known #567), so
@@ -170,9 +174,13 @@ The runtime copies every tool schema into the system prompt (`[TOOL SCHEMAS]`)
 | 2 | 14,665 |
 | 1 | 13,054 |
 
-On a 16k-character provider this makes a 3-tool agent impossible even though the
-native schemas alone would fit. **Fix:** for OpenAI-compatible providers, prefer
-the native `tools` array and skip the duplicated text block (or make it opt-in).
+On the free tier we used (16,000 characters, counting messages **and** tools) the
+request that failed was the four-tool triage payload; the three-tool measurement
+of 15,218 characters is under the cap, so the line that crossed it was a later
+request, not the schema block alone. What the table establishes is the slope, not
+a hard ceiling: each tool adds about 1.5k characters before any content. **Fix:**
+for OpenAI-compatible providers, prefer the native `tools` array and skip the
+duplicated text block (or make it opt-in).
 
 ---
 
@@ -185,7 +193,9 @@ fact-extraction call (`run stats`: `{"llm_calls": 6, "tool_calls": 1,
 
 This is the difference between an interactive assistant and a batch agent. A
 `lean` profile (skip freshness/judge/reflect when `output_type` is set and all
-tools are deterministic) would cut cost by ~3× without changing correctness.
+tools are deterministic) would remove three of those six calls — half — without
+changing correctness. We have not measured the token or dollar effect of that
+change; the call count is the evidence, and the cost figure is a hypothesis.
 
 ---
 
