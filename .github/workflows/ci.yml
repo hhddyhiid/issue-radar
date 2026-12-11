@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    name: py${{ matrix.python }} · openminion ${{ matrix.openminion }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+        openminion: ["pinned", "latest"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          if [ "${{ matrix.openminion }}" = "pinned" ]; then
+            pip install "openminion==0.1.22"
+          else
+            pip install --upgrade "openminion>=0.1.22,<0.2"
+          fi
+          python -c "import openminion, sys; print('openminion', getattr(openminion, '__version__', '?')); print(sys.version)"
+
+      - name: Tests (offline — no model, no network)
+        run: python -m pytest -q
+
+      - name: Probes (deterministic, ~10 s)
+        run: PYTHONPATH=src:probes python probes/run_probes.py
+
+      - name: Probe summary
+        run: |
+          cat evidence/probes/probes.md
+
