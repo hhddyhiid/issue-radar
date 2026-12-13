@@ -3,10 +3,11 @@
 **A repeatable issue-triage and release-notes agent for OpenMinion maintainers, built on the OpenMinion 0.1 Python SDK.**
 
 **Application pin: `openminion` 0.1.22** (the range in `pyproject.toml` is `>=0.1.22,<0.2`);
-additionally checked: 0.1.24 and 0.1.25. The 23 offline tests pass on all three, on Python
-3.12 (and 3.11), and the probe suite names the release it ran on and records which findings
-were fixed upstream (`evidence/probes/versions/`). `evidence/verification/manifest.json`
-holds the versions, commands and hashes behind this README.
+additionally checked: 0.1.24, 0.1.25 and 0.1.26 (0.1.26 last re-run 2026-12-13). The 23
+offline tests pass on all four, on Python 3.12 (and 3.11), and the probe suite names the
+release it ran on and records which findings were fixed upstream
+(`evidence/probes/versions/`). `evidence/verification/manifest.json` holds the versions,
+commands and hashes behind this README.
 
 ## Verify it in three steps (no API key, ~2 minutes)
 
@@ -31,18 +32,18 @@ The 1 min 32 s recording below is the second one.
 
 ### What the probes returned (re-verified 2026-12-03)
 
-| Probe | Building block | 0.1.22 | 0.1.24 | 0.1.25 |
-|---|---|---|---|---|
-| P01 | diagnostics | pass | pass | pass |
-| P02 | `default_channel` in warn mode | **bug** | **bug** | pass (fixed, PR #864) |
-| P03 | session bound to empty channel | **bug** | **bug** | pass (fixed) |
-| P04 | two `@tool`s, one name | **bug** | **bug** | **bug** (#918) |
-| P05 | `forced_tools` accepts unknown names | rough | rough | rough |
-| P06 | nested Pydantic schemas | pass | pass | pass |
-| P07 | `task_update` contract stated three ways | rough | rough | rough |
-| P08 | `forced_tools` narrows the entry request | rough | rough | rough |
-| P09 | `output_type` schema not sent | **bug** | **bug** | **bug** (#853) |
-| P10 | invalid `task_update` discards the call | **bug** | **bug** | **bug** (#719) |
+| Probe | Building block | 0.1.22 | 0.1.24 | 0.1.25 | 0.1.26 |
+|---|---|---|---|---|---|
+| P01 | diagnostics | pass | pass | pass | pass |
+| P02 | `default_channel` in warn mode | **bug** | **bug** | pass (fixed, PR #864) | pass |
+| P03 | session bound to empty channel | **bug** | **bug** | pass (fixed) | pass |
+| P04 | two `@tool`s, one name | **bug** | **bug** | **bug** (#918) | **bug** |
+| P05 | `forced_tools` accepts unknown names | rough | rough | rough | rough |
+| P06 | nested Pydantic schemas | pass | pass | pass | pass |
+| P07 | `task_update` contract stated three ways | rough | rough | rough | rough |
+| P08 | `forced_tools` narrows the entry request | rough | rough | rough | rough |
+| P09 | `output_type` schema not sent | **bug** | **bug** | **bug** (#853) | **bug** |
+| P10 | invalid `task_update` discards the call | **bug** | **bug** | **bug** (#719) | **bug** |
 
 Five confirmed-bug verdicts on 0.1.22/0.1.24; **three still reproduce on 0.1.25**,
 because P02 and P03 were fixed there — and on **0.1.26** (re-run 2026-12-11, results in
@@ -228,8 +229,9 @@ PYTHONPATH=src:probes .venv/bin/python probes/run_probes.py   # 10 probes, ~10 s
 The probe suite prints the `openminion` version it ran against and writes it next to
 the results, so a verdict is never detached from the release it describes.
 
-The demo video was recorded when the suite had 18 tests, and its closing card still says 18;
-`pytest -q` is the number that counts, and it is 23.
+The demo video was re-rendered on 2026-12-13 from the same recorded run: the run footage is
+untouched, and the probe panel and closing card now carry the 2026-12-13 probe run on
+openminion 0.1.26 and the current test count (23).
 
 ## License
 

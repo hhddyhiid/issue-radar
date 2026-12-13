@@ -1,2 +1,0 @@
-[console_scripts]
-issue-radar = issue_radar.cli:main

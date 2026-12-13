@@ -42,10 +42,10 @@ isolated per batch) · runtime memory + project memory · `subagent` · `Handoff
 action policy and `approval_callback` · `runtime_posture` / `tool_inventory_report`
 diagnostics · `AgentRunResult.stats` for the run record.
 
-## Building-block findings (10 probes, re-verified on 0.1.22 / 0.1.24 / 0.1.25)
+## Building-block findings (10 probes, re-verified on 0.1.22 / 0.1.24 / 0.1.25 / 0.1.26)
 
-Five confirmed-bug verdicts on 0.1.22 and 0.1.24; three still reproduce on 0.1.25,
-because two were fixed upstream in that release. Every result is stored with the
+Five confirmed-bug verdicts on 0.1.22 and 0.1.24; three still reproduce on 0.1.25 and on
+0.1.26, because two were fixed upstream in 0.1.25. Every result is stored with the
 release it came from.
 
 1. **An imperfect optional `task_update` throws away a correct tool call (P10, #719).**
@@ -99,9 +99,10 @@ free endpoint by editing `config/agents.json`.
 - **Cortensor Portal / Gemma4 were not available** to this builder; the preset and
   config are included and the integration is a two-line change for someone with a
   key. No claim of Portal testing is made.
-- The free tier caps a request at 16,000 characters, so the demo batch is two
-  issues per turn. With a larger-context provider, `--limit 8` and
-  `--batch-size 5` work unchanged.
+- The free tier caps a request at 16,000 characters, so on it the workflow runs one
+  issue per turn — the recorded demo is `--limit 1`. With a larger-context provider,
+  `--limit 8` and `--batch-size 5` are the intended settings; that configuration has
+  not been run here.
 - Post-turn self-checks (judge/reflect) can hit that cap after the decisions are
   stored; the report says so instead of hiding it.
 
