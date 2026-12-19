@@ -4,7 +4,7 @@
 
 **Application pin: `openminion` 0.1.22** (the range in `pyproject.toml` is `>=0.1.22,<0.2`);
 additionally checked: 0.1.24, 0.1.25, 0.1.26 and 0.1.27 (0.1.27 last re-run 2026-12-19). The 38
-offline tests pass on all five, on Python 3.12 (and 3.11), and the probe suite names the
+offline tests pass on all five, on Python 3.12.16 (the CI workflow also declares a 3.11 leg, not run in this check), and the probe suite names the
 release it ran on and records which findings were fixed upstream
 (`evidence/probes/versions/`). `evidence/verification/manifest.json` holds the versions,
 commands and hashes behind this README.
@@ -21,7 +21,7 @@ PYTHONPATH=src:probes .venv/bin/python probes/run_probes.py   # 10 SDK probes, ~
 The third command prints a verdict per building block and writes
 `evidence/probes/probes.{json,md}`.
 
-Two demos, both real runs of the same code:
+Three commands, same code:
 
 | Command | What it proves | Takes |
 |---|---|---|
@@ -29,7 +29,11 @@ Two demos, both real runs of the same code:
 | `make demo-gate` | the approval gate end to end: one scripted model turn through OpenMinion 0.1.27 ActionPolicy and the `approval_callback` gets **allow_once ×2 and deny ×1**, then renders `docs/index.html` from the same store | ~3 s |
 | `make demo` | the same pipeline with a real model on the credential-free free tier | 4–6 min |
 
-The 1 min 32 s recording below is the third one.
+The 1 min 32 s recording below is the third one: free-tier model run recorded
+2026-12-02, probe panel + closing card re-rendered 2026-12-19 on 0.1.27. It
+predates v1.1 and does not show the approval gate or the dashboard — run
+`make demo-gate` (~3 s) and open `docs/index.html` for those; the dashboard
+screenshot is committed at `docs/img/dashboard.png`.
 
 ### What the probes returned (re-verified 2026-12-19)
 
@@ -72,6 +76,11 @@ in this folder as [`demo/issue-radar-demo.mp4`](demo/issue-radar-demo.mp4).
 *A frame from 0:55 of that recording: the report the run wrote, read straight out of
 `artifacts/triage-e7197432f859.md`.*
 
+**v1.1 dashboard screenshot and tour** — `docs/img/dashboard.png` (1440×1000) and a
+13 s screen capture `docs/img/dashboard-tour.mp4` of `docs/index.html`: open the
+recorded #922 decision, filter by approval status, the proposal table with its Run
+column and the approval trail. Regenerate with `make demo-gate`.
+
 ## Was the decision right? (the part most submissions skip)
 
 `docs/OUTCOME_EVALUATION.md` compares what Issue Radar decided against a hand-written
@@ -89,7 +98,7 @@ fallbacks were caused by the free tier's 16,000-character cap, not by the agent 
 says `source=fallback` so a reader is never shown one as an opinion. We do not claim accuracy
 beyond that, and the file says so.
 
-## Human approval gate: triage stages, a human applies
+## Human approval gate (local writes): triage stages, a human applies
 
 Triage never writes anything a maintainer would consider "done". `submit_triage`
 records the decision and stages what it implies as proposals with status `staged`

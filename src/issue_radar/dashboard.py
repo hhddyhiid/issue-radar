@@ -208,7 +208,7 @@ footer {{ color: var(--muted); font-size: 12px; padding: 0 32px 30px; max-width:
   <h2>Decisions <span class="hint">click a row for the evidence and the staged proposals it produced</span></h2>
   <section id="decisions"></section>
 
-  <h2>Proposals — human approval gate <span class="hint">staged by triage; applied only after an allow-once answer from the approval callback</span></h2>
+  <h2>Proposals — human approval gate (local writes) <span class="hint">staged by triage; applied only after an allow-once answer from the approval callback; "run" shows which run staged it</span></h2>
   <section id="proposals"></section>
 
   <h2>Approval trail <span class="hint">every question OpenMinion's ActionPolicy asked the approval_callback</span></h2>
@@ -302,7 +302,7 @@ footer {{ color: var(--muted); font-size: 12px; padding: 0 32px 30px; max-width:
     var table = el("table");
     var thead = el("thead");
     var hr = el("tr");
-    ["Proposal", "#", "Kind", "Status", "Detail", "Approval trail"].forEach(function (h) {{ hr.appendChild(el("th", null, h)); }});
+    ["Proposal", "#", "Kind", "Status", "Detail", "Run", "Approval trail"].forEach(function (h) {{ hr.appendChild(el("th", null, h)); }});
     thead.appendChild(hr); table.appendChild(thead);
     var tbody = el("tbody");
     list.forEach(function (p) {{
@@ -314,6 +314,7 @@ footer {{ color: var(--muted); font-size: 12px; padding: 0 32px 30px; max-width:
       var detail = p.kind === "label" ? ("label: " + ((p.payload || {{}}).label || ""))
         : ((p.payload || {{}}).body || "");
       tr.appendChild(el("td", null, detail));
+      tr.appendChild(el("td", null, p.run_id || "—"));
       var trail = approvalsByProposal[p.proposal_id] || [];
       tr.appendChild(el("td", null, trail.length ? trail.map(function (a) {{
         return a.tool + " → " + a.decision + " (" + a.approval_id + ")";
@@ -384,7 +385,7 @@ footer {{ color: var(--muted); font-size: 12px; padding: 0 32px 30px; max-width:
         mine.forEach(function (p) {{
           var wrap = el("p");
           wrap.appendChild(badge(p.kind + " · " + p.status, "status-" + p.status));
-          wrap.appendChild(document.createTextNode(" " + p.proposal_id + (p.reason ? " — " + p.reason : "")));
+          wrap.appendChild(document.createTextNode(" " + p.proposal_id + " · staged by run " + (p.run_id || "?") + (p.reason ? " — " + p.reason : "")));
           right.appendChild(wrap);
         }});
       }}

@@ -55,7 +55,9 @@
   "demo/issue-radar-demo.mp4": "da2986f3d9018f968780646ad1038da8285a5c812f222e135c51ecfbb50518e9",
   "evidence/probes/versions/0.1.27/probes.json": "28ab0540a72835ecc990c10067c3abcee21144f2d0a2f34ecb8fcd990944610e",
   "evidence/verification/tests-matrix-2026-12-19.txt": "f8fd3253518b5717044129a92e4fd61ef5994ef0427ce2a86d23f4ca745e3887",
-  "docs/index.html": "14fea7bda736b8fdb21162f246d71fb0498874536fb6c2f294deaca7d85e3a86"
+  "docs/index.html": "3b13612a7886a0de807ba452941aa10b7f9ed36d635ae082d059d25ea8349245",
+  "docs/img/dashboard.png": "b9f077de36ab6368da1c8181174bd35769a567da64ad91f51938cafdc678f58a",
+  "docs/img/dashboard-tour.mp4": "212db5408c8c878141a1b3e0f287f9cb81fd7aaa87b4dc46e33308b7cdeafc15"
  },
  "demo_video": {
   "file": "demo/issue-radar-demo.mp4",
@@ -66,7 +68,8 @@
  "dashboard": {
   "file": "docs/index.html",
   "url": "https://check.amerb.com/issue-radar/index.html",
-  "note": "single file, no CDN; holds the 3 decisions of the recorded 2026-12-11 free-tier run plus the offline gate demo; rendered by scripts/demo_gate.py from var/gate-demo.db"
+  "note": "single file, no CDN; holds the 3 decisions of the recorded 2026-12-11 free-tier run plus the offline gate demo (run approval-gate-demo shown per proposal in the Run column); rendered by scripts/demo_gate.py from var/gate-demo.db",
+  "url_tour": "https://check.amerb.com/issue-radar/dashboard.mp4"
  },
  "not_verified_here": [
   "Cortensor Portal",

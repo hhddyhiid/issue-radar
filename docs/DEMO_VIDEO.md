@@ -61,6 +61,13 @@ window with Pillow, and pipes raw frames to `ffmpeg`. It compresses gaps of more
 than six seconds to six seconds and prints the compression in the window title, so
 the video never implies the model answered instantly.
 
+## The v1.1 dashboard tour
+
+`docs/img/dashboard-tour.mp4` — 13 s, 1280×800, a real Playwright screen capture of
+`docs/index.html` (open decision #922, filter by approval status, scroll to the
+proposal table with its Run column and the approval trail). It is the dashboard the
+`make demo-gate` store renders, not the 2026-12-02 run footage.
+
 ## Evidence files
 
 | File | What it is |

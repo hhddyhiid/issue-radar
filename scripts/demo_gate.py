@@ -209,9 +209,9 @@ def main() -> int:
         (ROOT / "examples" / "reference-decisions.json").read_text(encoding="utf-8")
     )["decisions"]
     notes = [
-        "Decisions #922 (model) and #905/#913 (transparent fallbacks) are the rows the recorded 2026-12-11 free-tier run stored (evidence/outcome/audit-decisions.json).",
-        "The three gated writes are one scripted mock-model turn on OpenMinion 0.1.27 through the shipped config/agents.json ActionPolicy: apply_label and write_reply_draft were allowed once each; send_reply was denied and its handler never ran.",
-        "Triage stages proposals (status staged) and never applies them; nothing in Issue Radar posts to GitHub.",
+        "Decisions #922 (model) and #905/#913 (transparent fallbacks) are the rows the recorded 2026-12-11 free-tier run stored (evidence/outcome/audit-decisions.json); #922 is from run 0423818bc1c7.",
+        "Row-level provenance: the proposals and the approval trail for #922 come from run approval-gate-demo — one scripted mock-model turn on OpenMinion 0.1.27 through the shipped config/agents.json ActionPolicy (apply_label and write_reply_draft allowed once each, send_reply denied, its handler never ran). The Run column of the proposals table shows this.",
+        "Triage stages proposals (status staged) and never applies them; nothing in Issue Radar posts to GitHub. Applying writes a local label-plan row or a file under artifacts/replies/ or artifacts/outbox/.",
         "The reference column is the hand-written reference decision set from examples/reference-decisions.json.",
     ]
     dashboard = payload_from_store(

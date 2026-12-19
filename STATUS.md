@@ -14,7 +14,7 @@
   the results (`evidence/probes/versions/`).
 - 38 offline tests (`pytest -q`) and 10 deterministic SDK probes in about 10
   seconds; no model or network needed for either. Both are re-run on Python
-  3.11 and 3.12 and against the pinned and the latest `0.1.x` release before a
+  3.12 in this check (a 3.11 leg is declared in CI) and against the pinned and the latest `0.1.x` release before a
   change is published; the commands are the two in the README, and each probe
   records the release it ran on.
 - One recorded free-tier run triaged issue #922 from a public snapshot, wrote the
