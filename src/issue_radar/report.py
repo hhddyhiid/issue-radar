@@ -49,9 +49,10 @@ def _proposals_section(proposals: list[Proposal]) -> list[str]:
     lines.append("| Proposal | # | Kind | Status | Detail |")
     lines.append("|---|---|---|---|---|")
     for proposal in proposals:
+        detail = _proposal_detail(proposal).replace("|", "|\\|")
         lines.append(
             f"| `{proposal.proposal_id}` | #{proposal.number} | {proposal.kind} | "
-            f"**{proposal.status}** | {_proposal_detail(proposal).replace('|', '|\\|')} |"
+            f"**{proposal.status}** | {detail} |"
         )
     counts: dict[str, int] = {}
     for proposal in proposals:
